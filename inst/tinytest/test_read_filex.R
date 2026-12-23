@@ -128,7 +128,9 @@ file.remove(test0000_crx)
 file.remove(test0000_crx)
 
   info_prefix <- "TREATMENTS single"
-    actual <- filex$TREATMENTS
+    expect_equal(names(filex), "TREATMENTS",
+                 info = paste0(info_prefix, ": section name"))
+    actual <- filex[["TREATMENTS"]]
     char_cols <- c("TNAME")
     expected_vals <- list(N = 1,
                          R = 0,
@@ -233,7 +235,9 @@ file.remove(test0000_crx)
 file.remove(test0000_crx)
 
   info_prefix <- "TREATMENTS two"
-    actual <- filex$TREATMENTS
+    expect_equal(names(filex), "TREATMENTS",
+                 info = paste0(info_prefix, ": section name"))
+    actual <- filex[["TREATMENTS"]]
     char_cols <- c("TNAME")
     expected_vals <- list(N = 1:2,
                          R = rep(0, 2),
@@ -1545,6 +1549,43 @@ file.remove(test0000_crx)
   }
 
 
+
+# "Section names multi-section"
+
+  test0000_crx <- tempfile()
+
+    write(
+      c("*EXP.DETAILS: TEST0000CR Test Experiment",
+        "",
+        "*GENERAL",
+        "@PEOPLE",
+        "Test Person",
+        "*TREATMENTS                        -------------FACTOR LEVELS------------",
+        "@N R O C TNAME.................... CU FL SA IC MP MI MF MR MC MT ME MH SM",
+        " 1 0 0 0 Control - 350 ppm          1  1  0  1  1  1  1  0  1  0  1  0  1",
+        "*CULTIVARS",
+        "@C CR INGENO CNAME",
+        " 1 CO IB0001 Deltapine 77",
+        "*SOIL ANALYSIS",
+        "@A SADAT  SMHB  SMPX  SMKE  SANAME",
+        " 1 03283   -99 SA002   -99  -99",
+        "@A  SABL  SADM  SAOC  SANI SAPHW SAPHB  SAPX  SAKE  SASC",
+        " 1     5   -99   .48   -99   -99   -99   2.2   -99   .47",
+        "*SIMULATION CONTROLS",
+        "@N GENERAL     NYERS NREPS START SDATE RSEED SNAME.................... SMODEL",
+        " 1 GE              1     1     S 82056  2150 DEFAULT                   CRGRO",
+        "@N OPTIONS     WATER NITRO SYMBI PHOSP POTAS DISES  CHEM  TILL   CO2",
+        " 1 OP              Y     Y     N     N     N     N     N     N     M"),
+      test0000_crx)
+
+    filex <- DSSAT::read_filex(test0000_crx)
+
+file.remove(test0000_crx)
+
+  expect_equal(names(filex),
+               c("GENERAL", "TREATMENTS", "CULTIVARS", "SOIL ANALYSIS",
+                 "SIMULATION CONTROLS"),
+               info = "Section names multi-section")
 
 # test_that("PLANTING DETAILS - single",{
 #

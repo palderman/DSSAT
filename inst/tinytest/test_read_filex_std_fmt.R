@@ -128,7 +128,9 @@ file.remove(test0000_crx)
 file.remove(test0000_crx)
 
   info_prefix <- "TREATMENTS single use_std_fmt"
-    actual <- filex$TREATMENTS
+    expect_equal(names(filex), "TREATMENTS",
+                 info = paste0(info_prefix, ": section name"))
+    actual <- filex[["TREATMENTS"]]
     char_cols <- c("TNAME")
     expected_vals <- list(N = 1,
                          R = 0,
@@ -234,7 +236,9 @@ file.remove(test0000_crx)
 file.remove(test0000_crx)
 
   info_prefix <- "TREATMENTS two use_std_fmt"
-    actual <- filex$TREATMENTS
+    expect_equal(names(filex), "TREATMENTS",
+                 info = paste0(info_prefix, ": section name"))
+    actual <- filex[["TREATMENTS"]]
     char_cols <- c("TNAME")
     expected_vals <- list(N = 1:2,
                          R = rep(0, 2),
