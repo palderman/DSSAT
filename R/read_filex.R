@@ -151,7 +151,9 @@ read_filex <- function(file_name, col_types=NULL, col_names=NULL, na_strings=NUL
   }
 
   # Extract section names
-  sec_names <- str_remove(raw_lines[sec_begin],'^\\*')
+  sec_names <- str_remove(raw_lines[sec_begin],'^\\*') %>%
+    str_remove('(?<=^TREATMENTS) +-*FACTOR LEVELS-*') %>%
+    str_remove(' +$')
 
   # Extract all tiers
   if(use_std_fmt){
